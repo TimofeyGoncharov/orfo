@@ -1,0 +1,6 @@
+language-server/*.zip
+*.zip
+node_modules/
+.env
+dist/
+build/

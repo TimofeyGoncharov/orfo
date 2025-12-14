@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  languagetool:
+    build: ./language-server
+    container_name: lt_server
+    ports:
+      - "8081:8010"
+    volumes:
+      - ./live-dict:/opt/LanguageTool-6.4/custom-dictionaries
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    container_name: orfo_backend
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./live-dict:/opt/LanguageTool-6.4/custom-dictionaries
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - languagetool
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: orfo_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped

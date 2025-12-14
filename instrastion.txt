@@ -1,0 +1,51 @@
+2. На оффлайн-машине распаковываешь архив
+
+Вставляешь флешку, копируешь архив в, например, ~/Downloads:
+
+cp /media/$USER/flash/jdk-17_linux-x64_bin.tar.gz ~/Downloads/
+
+
+Распаковываешь:
+
+cd ~/Downloads
+tar -xvf jdk-17_linux-x64_bin.tar.gz
+
+
+Появится папка, примерно:
+
+jdk-17.0.12
+
+3. Перемещаешь JDK в системную директорию
+sudo mkdir -p /usr/lib/jvm
+sudo mv jdk-17.0.12 /usr/lib/jvm/
+
+4. Регистрируешь Java в системе (чтобы java везде работала)
+sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk-17.0.12/bin/java 1
+sudo update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk-17.0.12/bin/javac 1
+
+
+Проверка:
+
+java -version
+
+
+Ты должен увидеть что-то вроде:
+
+java version "17.0.xx" 2024-xx-xx LTS
+
+
+Если да — поздравляю, ты победил Java оффлайн, а это уже заявка на чемпионство.
+
+5. (Необязательно) Сделать JAVA_HOME
+
+В .bashrc:
+
+echo 'export JAVA_HOME=/usr/lib/jvm/jdk-17.0.12' >> ~/.bashrc
+echo 'export PATH=$JAVA_HOME/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
+
+6. Готово: теперь можешь запускать LanguageTool оффлайн
+
+Например:
+
+java -jar languagetool-server.jar --port 4000
